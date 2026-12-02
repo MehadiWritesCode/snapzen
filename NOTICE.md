@@ -1,13 +1,13 @@
-# bgVanish — Copyright & Attribution Notice
+# snapzen — Copyright & Attribution Notice
 
 Copyright © 2026 Md. Mehadi Hasan
 
-bgVanish — AI Background remover — is an original software project created by
+snapzen — AI Background remover — is an original software project created by
 **Md. Mehadi Hasan**.
 
 ## 1. License
 
-bgVanish is licensed under the GNU Affero General Public License,
+snapzen is licensed under the GNU Affero General Public License,
 version 3 (AGPL-3.0-only). The full license text is in the `LICENSE` file.
 
 This NOTICE contains additional terms under Section 7 of the AGPL-3.0,
@@ -31,7 +31,7 @@ Anyone who copies or conveys this work, in original or modified form, must:
 - Modified versions must be marked in a reasonable way as different from
   the original version, stating that they were modified.
 - No one may misrepresent the origin of this work or claim to be the
-  original author or copyright holder of the original bgVanish code.
+  original author or copyright holder of the original snapzen code.
 
 ### 2.3 Use of the author's name for publicity (Section 7(d))
 
@@ -41,13 +41,13 @@ modified version, without the author's prior written permission.
 
 ### 2.4 Trademarks and project name (Section 7(e))
 
-No rights are granted under trademark law to use the name "bgVanish",
+No rights are granted under trademark law to use the name "snapzen",
 or any related names, logos, or branding, except for reasonable and
 customary use in describing the origin of the work.
 
 ## 3. Attribution Information
 
-- **Project:** bgVanish
+- **Project:** snapzen
 - **Author:** Md. Mehadi Hasan
 - **Copyright:** © 2026 Md. Mehadi Hasan
 - **License:** AGPL-3.0-only

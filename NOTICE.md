@@ -2,7 +2,7 @@
 
 Copyright © 2026 Md. Mehadi Hasan
 
-snapzen — AI Background remover — is an original software project created by
+snapzen — A client-side AI background remover and image toolkit — is an original software project created by
 **Md. Mehadi Hasan**.
 
 ## 1. License

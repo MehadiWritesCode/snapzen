@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * Snapzen - <one-line project description>
+ * Snapzen - A client-side AI background remover and image toolkit
  * Copyright (C) 2026 Md. Mehadi Hasan
  *
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -16,7 +16,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import ThemeToggle from "@/components/ThemeToggle";
+import ThemeToggle from "@/components/layout/ThemeToggle";
 import { ChevronDown, Menu, X } from "lucide-react";
 
 interface NavItem {

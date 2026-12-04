@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * Snapzen - <one-line project description>
+ * Snapzen - A client-side AI background remover and image toolkit
  * Copyright (C) 2026 Md. Mehadi Hasan
  *
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -14,9 +14,9 @@
 
 import { useState } from "react";
 import { Download, Target } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import UploadZone from "@/components/UploadZone";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import UploadZone from "@/components/upload/UploadZone";
 import { loadImage } from "@/lib/imageResize";
 import {
   compressToTargetSize,

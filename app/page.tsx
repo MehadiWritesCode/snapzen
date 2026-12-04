@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * Snapzen - <one-line project description>
+ * Snapzen - A client-side AI background remover and image toolkit
  * Copyright (C) 2026 Md. Mehadi Hasan
  *
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -14,16 +14,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Download, RotateCcw } from "lucide-react";
-import UploadZone from "@/components/UploadZone";
-import ImagePreview from "@/components/ImagePreview";
-import DownloadButton from "@/components/DownloadButton";
-import LoadingSpinner from "@/components/LoadingSpinner";
+import UploadZone from "@/components/upload/UploadZone";
+import ImagePreview from "@/components/ui/ImagePreview";
+import DownloadButton from "@/components/ui/DownloadButton";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import { removeBackground } from "@/lib/api";
 import { loadImage, canvasToBlob } from "@/lib/imageResize";
 import { formatBytes } from "@/lib/imageCompress";
 import { UploadState, ProcessedResult, AppError, ApiError } from "@/types";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
+import Navbar from "../components/layout/Navbar";
+import Footer from "../components/layout/Footer";
 
 type BgMode = "transparent" | "white" | "black" | "custom";
 

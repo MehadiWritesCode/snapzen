@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * Snapzen - <one-line project description>
+ * Snapzen - A client-side AI background remover and image toolkit
  * Copyright (C) 2026 Md. Mehadi Hasan
  *
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -12,12 +12,12 @@
  * Original Author: Md. Mehadi Hasan
  */
 
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import UploadZone from "@/components/UploadZone";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import UploadZone from "@/components/upload/UploadZone";
 import CropHero from "@/components/crop/CropHero";
 import CropWorkspace from "@/components/crop/CropWorkspace";
-import { useCropEditor } from "@/hooks/useCropEditor";
+import { useCropEditor } from "@/hooks/crop/useCropEditor";
 
 export default function CropPage() {
   const editor = useCropEditor();

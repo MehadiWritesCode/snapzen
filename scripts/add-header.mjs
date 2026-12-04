@@ -4,7 +4,7 @@ import path from "node:path";
 
 const YEAR = "2026";
 const AUTHOR = "Md. Mehadi Hasan";
-const PROJECT = "Snapzen - <one-line project description>";
+const PROJECT = "Snapzen - A client-side AI background remover and image toolkit";
 
 const HEADER = `/*
  * ${PROJECT}

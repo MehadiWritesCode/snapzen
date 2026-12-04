@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * Snapzen - <one-line project description>
+ * Snapzen - A client-side AI background remover and image toolkit
  * Copyright (C) 2026 Md. Mehadi Hasan
  *
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -13,7 +13,7 @@
  */
 
 import { Trash2 } from "lucide-react";
-import type { CropEditor } from "@/hooks/useCropEditor";
+import type { CropEditor } from "@/hooks/crop/useCropEditor";
 import { CORNER_PRESETS, SHAPES } from "@/lib/crop/constants";
 import Chip from "@/components/ui/Chip";
 

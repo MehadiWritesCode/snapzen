@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * Snapzen - <one-line project description>
+ * Snapzen - A client-side AI background remover and image toolkit
  * Copyright (C) 2026 Md. Mehadi Hasan
  *
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -13,7 +13,7 @@
  */
 
 import { Package, RefreshCw, RotateCcw } from "lucide-react";
-import type { FaviconEditor } from "@/hooks/useFaviconEditor";
+import type { FaviconEditor } from "@/hooks/favicon/useFaviconEditor";
 
 // Sidebar er niche: progress + Download package / Start over
 export default function FaviconFooter({ editor }: { editor: FaviconEditor }) {

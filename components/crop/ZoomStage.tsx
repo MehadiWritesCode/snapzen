@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * Snapzen - <one-line project description>
+ * Snapzen - A client-side AI background remover and image toolkit
  * Copyright (C) 2026 Md. Mehadi Hasan
  *
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -12,13 +12,21 @@
  * Original Author: Md. Mehadi Hasan
  */
 
-import type { CropEditor } from "@/hooks/useCropEditor";
+import type { CropEditor } from "@/hooks/crop/useCropEditor";
 import GridLines from "./GridLines";
 
 // "Zoom & move" mode: frame fixed, image drag/zoom hoy
 export default function ZoomStage({ editor }: { editor: CropEditor }) {
-  const { img, stageRef, frame, rect, radius, startPan, onPointerMove, endDrag } =
-    editor;
+  const {
+    img,
+    stageRef,
+    frame,
+    rect,
+    radius,
+    startPan,
+    onPointerMove,
+    endDrag,
+  } = editor;
   const { vw, vh, Fx, Fy, Fw, Fh, zoomCs } = frame;
 
   if (!img) return null;

@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * Snapzen - <one-line project description>
+ * Snapzen - A client-side AI background remover and image toolkit
  * Copyright (C) 2026 Md. Mehadi Hasan
  *
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -13,7 +13,7 @@
  */
 
 import { RotateCcw } from "lucide-react";
-import type { ResizeEditor } from "@/hooks/useResizeEditor";
+import type { ResizeEditor } from "@/hooks/resize/useResizeEditor";
 import { MODE_OPTIONS, PRESETS, SCALES } from "@/lib/resize/constants";
 import { isScaleActive } from "@/lib/resize/size";
 import Chip from "@/components/ui/Chip";
@@ -110,10 +110,7 @@ export default function SizePanel({ editor }: { editor: ResizeEditor }) {
             />
             <span className="sz-label">Lock aspect ratio</span>
           </label>
-          <button
-            onClick={resetSize}
-            className="sz-btn sz-btn-ghost sz-btn-sm"
-          >
+          <button onClick={resetSize} className="sz-btn sz-btn-ghost sz-btn-sm">
             <RotateCcw size={14} />
             Original size
           </button>

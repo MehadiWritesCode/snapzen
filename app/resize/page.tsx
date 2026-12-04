@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * Snapzen - <one-line project description>
+ * Snapzen - A client-side AI background remover and image toolkit
  * Copyright (C) 2026 Md. Mehadi Hasan
  *
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -12,17 +12,24 @@
  * Original Author: Md. Mehadi Hasan
  */
 
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import UploadZone from "@/components/UploadZone";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import UploadZone from "@/components/upload/UploadZone";
 import ResizeHero from "@/components/resize/ResizeHero";
 import ResizeWorkspace from "@/components/resize/ResizeWorkspace";
-import { useResizeEditor } from "@/hooks/useResizeEditor";
+import { useResizeEditor } from "@/hooks/resize/useResizeEditor";
 
 export default function ResizePage() {
   const editor = useResizeEditor();
-  const { file, previewUrl, naturalSize, loading, error, setError, handleFile } =
-    editor;
+  const {
+    file,
+    previewUrl,
+    naturalSize,
+    loading,
+    error,
+    setError,
+    handleFile,
+  } = editor;
   const editing = !!(file && previewUrl && naturalSize);
 
   return (

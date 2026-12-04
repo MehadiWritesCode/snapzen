@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * Snapzen - <one-line project description>
+ * Snapzen - A client-side AI background remover and image toolkit
  * Copyright (C) 2026 Md. Mehadi Hasan
  *
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -12,7 +12,7 @@
  * Original Author: Md. Mehadi Hasan
  */
 
-import type { CropEditor } from "@/hooks/useCropEditor";
+import type { CropEditor } from "@/hooks/crop/useCropEditor";
 import CropBox from "./CropBox";
 import CustomShapeOverlay from "./CustomShapeOverlay";
 

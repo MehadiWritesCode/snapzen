@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * Snapzen - <one-line project description>
+ * Snapzen - A client-side AI background remover and image toolkit
  * Copyright (C) 2026 Md. Mehadi Hasan
  *
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -12,12 +12,12 @@
  * Original Author: Md. Mehadi Hasan
  */
 
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import UploadZone from "@/components/UploadZone";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import UploadZone from "@/components/upload/UploadZone";
 import FaviconHero from "@/components/favicon/FaviconHero";
 import FaviconWorkspace from "@/components/favicon/FaviconWorkspace";
-import { useFaviconEditor } from "@/hooks/useFaviconEditor";
+import { useFaviconEditor } from "@/hooks/favicon/useFaviconEditor";
 
 export default function FaviconPage() {
   const editor = useFaviconEditor();

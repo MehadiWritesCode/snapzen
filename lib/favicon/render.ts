@@ -1,5 +1,5 @@
 /*
- * Snapzen - <one-line project description>
+ * Snapzen - A client-side AI background remover and image toolkit
  * Copyright (C) 2026 Md. Mehadi Hasan
  *
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -107,7 +107,13 @@ export function renderPreviews(
   img: HTMLImageElement,
   style: IconStyle,
 ): PreviewMap {
-  const master = renderIcon(img, MASTER_SIZE, style.fit, style.bg, style.padding);
+  const master = renderIcon(
+    img,
+    MASTER_SIZE,
+    style.fit,
+    style.bg,
+    style.padding,
+  );
   const out: PreviewMap = {};
   for (const s of [...PREVIEW_SIZES, PREVIEW_MAIN]) {
     out[s] = downscale(master, s).toDataURL("image/png");

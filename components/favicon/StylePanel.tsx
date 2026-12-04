@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * Snapzen - <one-line project description>
+ * Snapzen - A client-side AI background remover and image toolkit
  * Copyright (C) 2026 Md. Mehadi Hasan
  *
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -12,7 +12,7 @@
  * Original Author: Md. Mehadi Hasan
  */
 
-import type { FaviconEditor } from "@/hooks/useFaviconEditor";
+import type { FaviconEditor } from "@/hooks/favicon/useFaviconEditor";
 import { BG_OPTIONS, FIT_OPTIONS } from "@/lib/favicon/constants";
 import Chip from "@/components/ui/Chip";
 
@@ -35,7 +35,11 @@ export default function StylePanel({ editor }: { editor: FaviconEditor }) {
         <p className="sz-label mb-3">Fit to square</p>
         <div className="flex flex-wrap gap-2">
           {FIT_OPTIONS.map((o) => (
-            <Chip key={o.key} active={fit === o.key} onClick={() => setFit(o.key)}>
+            <Chip
+              key={o.key}
+              active={fit === o.key}
+              onClick={() => setFit(o.key)}
+            >
               {o.label}
             </Chip>
           ))}
@@ -83,8 +87,7 @@ export default function StylePanel({ editor }: { editor: FaviconEditor }) {
       </label>
 
       <p className="sz-hint">
-        Non-square images are no longer stretched. Pick how they fit the
-        square.
+        Non-square images are no longer stretched. Pick how they fit the square.
       </p>
     </>
   );

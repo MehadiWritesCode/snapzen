@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * Snapzen - <one-line project description>
+ * Snapzen - A client-side AI background remover and image toolkit
  * Copyright (C) 2026 Md. Mehadi Hasan
  *
  * SPDX-License-Identifier: AGPL-3.0-only
@@ -12,7 +12,7 @@
  * Original Author: Md. Mehadi Hasan
  */
 
-import type { FaviconEditor } from "@/hooks/useFaviconEditor";
+import type { FaviconEditor } from "@/hooks/favicon/useFaviconEditor";
 import PreviewCard from "./PreviewCard";
 import FaviconSidebar from "./FaviconSidebar";
 

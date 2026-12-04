@@ -22,6 +22,7 @@ import { formatBytes } from "@/lib/imageCompress";
 import {
   convertImage,
   isFormatEncodable,
+  supportsQuality,
   ConvertFormat,
   FORMAT_EXT,
   FORMAT_LABEL,
@@ -32,6 +33,10 @@ const ALL_FORMATS: ConvertFormat[] = [
   "image/jpeg",
   "image/webp",
   "image/avif",
+  "image/gif",
+  "image/bmp",
+  "image/x-icon",
+  "image/svg+xml",
 ];
 
 export default function ConvertPage() {
@@ -65,12 +70,18 @@ export default function ConvertPage() {
   };
 
   const runConvert = async () => {
-    if (!previewUrl) return;
+    if (!previewUrl || !file) return;
     setProcessing(true);
     setError(null);
     try {
       const img = await loadImage(previewUrl);
-      const blob = await convertImage(img, target, quality);
+      // SVG source hole boro kore render kora hoy, nahole chhoto icon jhapsa hoy
+      const blob = await convertImage(
+        img,
+        target,
+        quality,
+        file?.type === "image/svg+xml" ? { minSide: 1024 } : undefined,
+      );
       setResultBlob(blob);
       setResultUrl(URL.createObjectURL(blob));
     } catch (err) {
@@ -172,6 +183,14 @@ export default function ConvertPage() {
                 </p>
               )}
 
+              {target === "image/svg+xml" && (
+                <p className="sz-notice">
+                  SVG works best for logos, icons and flat artwork — the image
+                  is traced into vector shapes. Photos will look posterized and
+                  produce a large file.
+                </p>
+              )}
+
               {/* Controls */}
               <div className="sz-card p-5 sm:p-6 space-y-6">
                 <div>
@@ -200,7 +219,7 @@ export default function ConvertPage() {
                   </div>
                 </div>
 
-                {target !== "image/png" && (
+                {supportsQuality(target) && (
                   <label className="flex flex-col gap-3">
                     <span className="sz-label flex items-center justify-between">
                       Quality

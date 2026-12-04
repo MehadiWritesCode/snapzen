@@ -66,6 +66,10 @@ export default function Navbar() {
   const isGroupActive = (items?: NavItem[]) =>
     items?.some((item) => item.href === pathname);
 
+  // Dropdown button e group er naam na, currently select kora item er naam dekhabe
+  const groupLabel = (group: NavGroup) =>
+    group.items?.find((item) => item.href === pathname)?.label ?? group.label;
+
   return (
     <header className="sticky top-0 z-50 w-full px-3 sm:px-6 pt-3">
       <div className="mx-auto max-w-6xl flex items-center justify-between gap-4 rounded-full border border-line bg-ink-soft/80 backdrop-blur-xl shadow-[0_10px_30px_-12px_rgba(91,61,245,0.25)] pl-3 pr-2 sm:pl-4 sm:pr-3 py-2">
@@ -88,6 +92,7 @@ export default function Navbar() {
           {NAV_GROUPS.map((group) => {
             const isActive =
               isActiveRoute(group.href) || isGroupActive(group.items);
+            const label = groupLabel(group);
             const pill = `flex items-center gap-1 rounded-full px-4 py-2 text-sm font-bold transition-all ${
               isActive ? ACTIVE_PILL : IDLE_PILL
             }`;
@@ -96,7 +101,7 @@ export default function Navbar() {
               <div key={group.label} className="relative group">
                 {group.items ? (
                   <button className={pill}>
-                    {group.label}
+                    {label}
                     <ChevronDown
                       size={14}
                       className="group-hover:rotate-180 transition-transform"
@@ -110,7 +115,7 @@ export default function Navbar() {
 
                 {/* Dropdown Menu — pt-3 creates an invisible hover bridge (no gap like mt-3 would) */}
                 {group.items && (
-                  <div className="absolute left-0 top-full pt-3 hidden group-hover:block min-w-[11rem]">
+                  <div className="absolute left-0 top-full pt-3 hidden group-hover:block group-focus-within:block min-w-[11rem]">
                     <div className="bg-ink-soft border border-line rounded-2xl shadow-xl shadow-accent/10 p-2">
                       {group.items.map((item) => (
                         <Link
@@ -160,6 +165,7 @@ export default function Navbar() {
             const isActive =
               isActiveRoute(group.href) || isGroupActive(group.items);
             const isOpen = openDropdown === group.label;
+            const label = groupLabel(group);
             const row = `flex w-full items-center justify-between rounded-2xl px-4 py-3 text-sm font-bold transition-colors ${
               isActive ? ACTIVE_PILL : "text-paper hover:bg-accent/10"
             }`;
@@ -171,7 +177,7 @@ export default function Navbar() {
                     onClick={() => setOpenDropdown(isOpen ? null : group.label)}
                     className={row}
                   >
-                    {group.label}
+                    {label}
                     <ChevronDown
                       size={16}
                       className={`transition-transform ${isOpen ? "rotate-180" : ""}`}

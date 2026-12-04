@@ -42,13 +42,27 @@ export const metadata: Metadata = {
     "Remove backgrounds from product photos with fine-tuned BiRefNet.",
 };
 
+// Page paint hoyar *age* theme set kore, tai light/dark e flash (FOUC) hoy na.
+// Priority: user er save kora choice > system preference > light (CSS default).
+const themeScript = `(function(){try{
+  var t = localStorage.getItem("snapzen-theme");
+  if (t !== "light" && t !== "dark") {
+    t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    // data-theme <html> e boshe, tai suppressHydrationWarning ekhane lagbe
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body
         className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable}`}
         suppressHydrationWarning

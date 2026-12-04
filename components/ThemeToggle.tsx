@@ -12,31 +12,41 @@
  * Original Author: Md. Mehadi Hasan
  */
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 
-export default function ThemeToggle() {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+type Theme = "dark" | "light";
 
-  useEffect(() => {
-    const stored = localStorage.getItem("snapzen-theme") as
-      | "dark"
-      | "light"
-      | null;
-    const initial =
-      stored ??
-      (window.matchMedia("(prefers-color-scheme: light)").matches
-        ? "light"
-        : "dark");
-    setTheme(initial);
-    document.documentElement.setAttribute("data-theme", initial);
-  }, []);
+// Theme er source of truth holo <html data-theme>, jeta layout er inline script age theke set kore.
+// Attribute bodlale (ei tab e ba onno kono code theke) component nijei update hoy.
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  return () => observer.disconnect();
+}
+
+const getSnapshot = (): Theme =>
+  document.documentElement.getAttribute("data-theme") === "dark"
+    ? "dark"
+    : "light";
+
+// Server e theme jana nei; CSS default light, tai light dhorlam
+const getServerSnapshot = (): Theme => "light";
+
+export default function ThemeToggle() {
+  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const toggle = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
+    const next: Theme = theme === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("snapzen-theme", next);
+    try {
+      localStorage.setItem("snapzen-theme", next);
+    } catch {
+      // Private mode e storage block thakte pare — theme tab er jonno ta kaj kore
+    }
   };
 
   return (

@@ -33,35 +33,36 @@ SnapZen is a privacy-first image toolkit. Every operation runs on your device us
 
 ## Features
 
-| Tool            | What it does                                                                              | Docs                                                      |
-| --------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| **Remove BG**   | AI background removal with before/after preview and transparent PNG export                | [docs](./z_docs/background-removal/background-removal.md) |
-| **Resize**      | Resize to exact dimensions (stretch or fit-crop), social media presets, aspect ratio lock | [docs](./z_docs/resize/resize.md)                         |
-| **Crop**        | Drag-to-position crop with zoom, social presets and custom sizes                          | [docs](./z_docs/crop/crop.md)                             |
-| **Favicon**     | Generate `favicon.ico` and a full PNG icon set (ZIP) from one image                       | [docs](./z_docs/favicon/favicon.md)                       |
-| **Compress**    | Reduce file size with a quality slider (JPG / WEBP) or color levels (PNG)                 | [docs](./z_docs/compress/compress.md)                     |
-| **Target Size** | Hit an exact file size such as 100 KB automatically                                       | [docs](./z_docs/target-size/target-size.md)               |
-| **Convert**     | Convert between PNG, JPG, WEBP and AVIF                                                   | [docs](./z_docs/convert/convert.md)                       |
-| **Metadata**    | Read EXIF data (camera, date, GPS) and strip all metadata                                 | [docs](./z_docs/metadata/metadata.md)                     |
-| **Batch**       | Resize, compress, convert or remove backgrounds for many images, download as ZIP          | [docs](./z_docs/batch/batch.md)                           |
-| **Shared UI**   | Navbar, theme toggle, upload zones and shared components                                  | [docs](./z_docs/shared-ui/shared-ui.md)                   |
+| Tool | What it does | Docs |
+| ---- | ------------ | ---- |
+| **Remove BG** | AI background removal with before/after preview, optional solid background color, and PNG / JPG / WEBP export | [docs](./z_docs/background-removal/background-removal.md) |
+| **Resize** | Resize to exact dimensions (stretch or fit-crop), scale chips, social media presets, aspect ratio lock, PNG / JPG / WebP export | [docs](./z_docs/resize/resize.md) |
+| **Crop** | Free or zoom-and-move crop, aspect ratios, rounded corners, circle, preset shapes and custom polygon, undo/redo, copy to clipboard | [docs](./z_docs/crop/crop.md) |
+| **Favicon** | Live preview with a browser tab mock, then `favicon.ico`, a 19-size PNG set or a full website package (ZIP) | [docs](./z_docs/favicon/favicon.md) |
+| **Compress** | Reduce file size with a quality slider (JPG / WEBP) or color levels (PNG). Never returns a bigger file | [docs](./z_docs/compress/compress.md) |
+| **Target Size** | Hit a file size such as 100 KB automatically (presets or custom KB) | [docs](./z_docs/target-size/target-size.md) |
+| **Convert** | Convert between PNG, JPG, WEBP, AVIF, GIF, BMP, ICO and SVG (traced) | [docs](./z_docs/convert/convert.md) |
+| **Metadata** | Read EXIF data (camera, date, GPS) and strip all metadata | [docs](./z_docs/metadata/metadata.md) |
+| **Batch** | Resize, compress, convert or remove backgrounds for many images, download as ZIP | [docs](./z_docs/batch/batch.md) |
+| **Shared UI** | Navbar, theme toggle, upload zones and shared components | [docs](./z_docs/shared-ui/shared-ui.md) |
 
-Also: light / dark theme (remembers your choice), 100% client-side processing, drag-and-drop uploads.
+Also: light / dark theme (remembers your choice, no flash on load), 100% client-side processing, drag-and-drop uploads. For how the code is organized, see the [architecture notes](./z_docs/architecture/architecture.md).
 
 ---
 
 ## Tech Stack
 
-| Layer        | Technology                                                                                   |
-| ------------ | -------------------------------------------------------------------------------------------- |
-| Framework    | Next.js 16 (App Router)                                                                      |
-| Language     | TypeScript                                                                                   |
-| Styling      | Tailwind CSS v4                                                                              |
+| Layer | Technology |
+| ----- | ---------- |
+| Framework | Next.js 16 (App Router), React 19 |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 |
 | AI inference | `@huggingface/transformers` (Transformers.js) running `briaai/RMBG-1.4` via ONNX Runtime Web |
-| Archiving    | JSZip                                                                                        |
-| Icons        | Lucide React                                                                                 |
-| Fonts        | Instrument Serif, Inter, IBM Plex Mono (`next/font`)                                         |
-| Deployment   | Vercel                                                                                       |
+| Archiving | JSZip |
+| Format encoders | `gifenc` (GIF), `imagetracerjs` (SVG tracing). Both load only when needed |
+| Icons | Lucide React |
+| Fonts | Bricolage Grotesque, Plus Jakarta Sans, JetBrains Mono (`next/font`) |
+| Deployment | Vercel |
 
 ---
 
@@ -86,6 +87,8 @@ No environment variables or API keys are needed.
 
 > **Note:** the first background removal downloads the AI model (roughly 176 MB). It is cached by the browser, so later runs are fast unless site data is cleared.
 
+To add the AGPL license header to new source files, run `node scripts/add-header.mjs`.
+
 ---
 
 ## Project Structure
@@ -94,20 +97,28 @@ No environment variables or API keys are needed.
 app/
   page.tsx            # Remove BG (home)
   resize/ crop/ favicon/ compress/ target-size/ convert/ exif/ batch/
-  layout.tsx          # Root layout, fonts, metadata
-  globals.css         # Theme colors (dark / light)
-components/           # Navbar, Footer, UploadZone, MultiUploadZone, ImagePreview, DownloadButton, ThemeToggle, LoadingSpinner
+  layout.tsx          # Root layout, fonts, theme script, metadata
+  globals.css         # Theme colors (dark / light) and sz-* classes
+components/
+  layout/             # Navbar, Footer, ThemeToggle
+  upload/             # UploadZone, MultiUploadZone
+  ui/                 # Chip, PanelTabs, ImagePreview, DownloadButton, LoadingSpinner
+  resize/ crop/ favicon/ batch/   # Per-tool UI (workspace, sidebar, panels)
+hooks/
+  resize/ crop/ favicon/ batch/   # Editor state and export logic per tool
 lib/
   api.ts              # AI model loading + background removal
-  imageResize.ts      # High-quality resize + fit-crop
-  imageCrop.tsx       # Crop presets and pan/zoom math
+  imageResize.ts      # High-quality resize + fit-crop, loadImage, canvasToBlob
   imageCompress.ts    # Quality compression, PNG posterize, target-size search
-  imageConvert.ts     # Format conversion and AVIF detection
+  imageConvert.ts     # Format conversion, AVIF detection, GIF / BMP / ICO / SVG encoders
   icoEncoder.ts       # Packs PNGs into a .ico file
   exif.ts             # JPEG EXIF reader and metadata stripper
   batchProcess.ts     # Runs one batch action on one file
-types/index.ts        # Shared types, error codes, upload limits
-z_docs/               # One doc per feature
+  download.ts         # downloadBlob helper
+  resize/ crop/ favicon/ batch/   # Per-tool constants and pure functions
+types/                # index.ts (shared) + resize, crop, favicon, batch
+scripts/              # add-header.mjs (license headers)
+z_docs/               # One doc per feature + architecture
 ```
 
 ---
@@ -115,9 +126,11 @@ z_docs/               # One doc per feature
 ## Limits and Notes
 
 - Background removal accepts PNG, JPG and WEBP up to **10 MB** per image.
+- Resize, Crop and Favicon accept any image up to **50 MB**. Resize and Crop stop at 100 million output pixels (Resize also caps each side at 16384 px).
 - EXIF reading works on **JPEG** files only.
 - AVIF export depends on browser support (Chrome / Edge). The option is disabled when the browser cannot encode it.
-- Batch jobs run one image at a time so the browser tab does not freeze.
+- SVG export is a trace of the pixels, best for logos and flat art, not photos.
+- Batch jobs run one image at a time so the browser tab does not freeze. Batch accepts PNG, JPG, WEBP and GIF, but Remove BG inside batch skips GIF with an error.
 
 ---
 
